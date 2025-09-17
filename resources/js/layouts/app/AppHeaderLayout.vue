@@ -3,6 +3,7 @@ import AppContent from '@/components/AppContent.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import AppShell from '@/components/AppShell.vue';
 import type { BreadcrumbItemType } from '@/types';
+import NavBar from '@/components/NavBar.vue';
 
 interface Props {
     breadcrumbs?: BreadcrumbItemType[];
@@ -15,7 +16,8 @@ withDefaults(defineProps<Props>(), {
 
 <template>
     <AppShell class="flex-col">
-        <AppHeader :breadcrumbs="breadcrumbs" />
+<!--        <AppHeader :breadcrumbs="breadcrumbs" />-->
+        <NavBar />
         <AppContent>
             <slot />
         </AppContent>

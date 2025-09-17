@@ -49,14 +49,15 @@ const handleSystemThemeChange = () => {
     updateTheme(currentAppearance || 'system');
 };
 
+//copied this code from the template, I don't see where the default theme is set, so I do it a bit janky
 export function initializeTheme() {
     if (typeof window === 'undefined') {
         return;
     }
 
     // Initialize theme from saved preference or default to system...
-    const savedAppearance = getStoredAppearance();
-    updateTheme(savedAppearance || 'system');
+    // const savedAppearance = getStoredAppearance();
+    updateTheme('light');
 
     // Set up system theme change listener...
     mediaQuery()?.addEventListener('change', handleSystemThemeChange);

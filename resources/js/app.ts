@@ -14,17 +14,17 @@ const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 const themePreset = definePreset(Lara, {
     semantic: {
         primary: {
-            50: '{sky.50}',
-            100: '{sky.100}',
-            200: '{sky.200}',
-            300: '{sky.300}',
-            400: '{sky.400}',
-            500: '{sky.500}',
-            600: '{sky.600}',
-            700: '{sky.700}',
-            800: '{sky.800}',
-            900: '{sky.900}',
-            950: '{sky.950}'
+            50: '{lime.50}',
+            100: '{lime.100}',
+            200: '{lime.200}',
+            300: '{lime.300}',
+            400: '{lime.400}',
+            500: '{lime.500}',
+            600: '{lime.600}',
+            700: '{lime.700}',
+            800: '{lime.800}',
+            900: '{lime.900}',
+            950: '{lime.950}'
         },
         colorScheme: {
             light: {
@@ -76,5 +76,5 @@ createInertiaApp({
     },
 });
 
-// This will set light / dark mode on page load...
-// initializeTheme();
+// A bit hacky, but force light mode
+if (document.documentElement.classList.contains('dark')) document.documentElement.classList.remove('dark');
