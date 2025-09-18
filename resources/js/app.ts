@@ -23,7 +23,7 @@ const themePreset = definePreset(Lara, {
             700: '{lime.700}',
             800: '{lime.800}',
             900: '{lime.900}',
-            950: '{lime.950}'
+            950: '{lime.950}',
         },
         secondary: {
             50: '{orange.50}',
@@ -36,7 +36,7 @@ const themePreset = definePreset(Lara, {
             700: '{orange.700}',
             800: '{orange.800}',
             900: '{orange.900}',
-            950: '{orange.950}'
+            950: '{orange.950}',
         },
         colorScheme: {
             light: {
@@ -58,23 +58,9 @@ const themePreset = definePreset(Lara, {
                     color: '{primary.800}',
                     focusColor: '{primary.900}',
                 },
-                // surface: {
-                //     0: '#ffffff',
-                //     50: '{zinc.50}',
-                //     100: '{zinc.100}',
-                //     200: '{zinc.200}',
-                //     300: '{zinc.300}',
-                //     400: '{zinc.400}',
-                //     500: '{zinc.500}',
-                //     600: '{zinc.600}',
-                //     700: '{zinc.700}',
-                //     800: '{zinc.800}',
-                //     900: '{zinc.900}',
-                //     950: '{zinc.950}'
-                // }
             },
         }
-    }
+    },
 });
 
 createInertiaApp({
