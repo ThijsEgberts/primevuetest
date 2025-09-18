@@ -4,7 +4,6 @@ import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import type { DefineComponent } from 'vue';
 import { createApp, h } from 'vue';
-import { initializeTheme } from './composables/useAppearance';
 import PrimeVue from 'primevue/config';
 import Lara from '@primevue/themes/lara';
 import { definePreset } from '@primevue/themes';
@@ -26,27 +25,54 @@ const themePreset = definePreset(Lara, {
             900: '{lime.900}',
             950: '{lime.950}'
         },
+        secondary: {
+            50: '{orange.50}',
+            100: '{orange.100}',
+            200: '{orange.200}',
+            300: '{orange.300}',
+            400: '{orange.400}',
+            500: '{orange.500}',
+            600: '{orange.600}',
+            700: '{orange.700}',
+            800: '{orange.800}',
+            900: '{orange.900}',
+            950: '{orange.950}'
+        },
         colorScheme: {
             light: {
-                highlight: {
-
+                primary: {
+                    color: '{primary.950}',
+                    contrastColor: '#ffffff',
+                    hoverColor: '{primary.700}',
+                    activeColor: '{primary.900}',
                 },
-                surface: {
-                    0: '#ffffff',
-                    50: '{zinc.50}',
-                    100: '{zinc.100}',
-                    200: '{zinc.200}',
-                    300: '{zinc.300}',
-                    400: '{zinc.400}',
-                    500: '{zinc.500}',
-                    600: '{zinc.600}',
-                    700: '{zinc.700}',
-                    800: '{zinc.800}',
-                    900: '{zinc.900}',
-                    950: '{zinc.950}'
-                }
-
-            }
+                secondary: {
+                    color: '{secondary.700}',
+                    contrastColor: '#ffffff',
+                    hoverColor: '{secondary.400}',
+                    activeColor: '{secondary.600}',
+                },
+                highlight: {
+                    background: '{primary.50}',
+                    focusBackground: '{primary.100}',
+                    color: '{primary.800}',
+                    focusColor: '{primary.900}',
+                },
+                // surface: {
+                //     0: '#ffffff',
+                //     50: '{zinc.50}',
+                //     100: '{zinc.100}',
+                //     200: '{zinc.200}',
+                //     300: '{zinc.300}',
+                //     400: '{zinc.400}',
+                //     500: '{zinc.500}',
+                //     600: '{zinc.600}',
+                //     700: '{zinc.700}',
+                //     800: '{zinc.800}',
+                //     900: '{zinc.900}',
+                //     950: '{zinc.950}'
+                // }
+            },
         }
     }
 });

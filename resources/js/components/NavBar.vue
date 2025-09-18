@@ -74,7 +74,7 @@ const toggleUserSettingsMenu = (event) => {
 </script>
 
 <template>
-<MenuBar :model="items">
+<MenuBar :model="items" class="">
     <template #start>
         <div class="flex items-center px-3">
             <Link href="/">

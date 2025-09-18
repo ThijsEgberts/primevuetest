@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import NavBar from '@/components/NavBar.vue';
+import Footer from '@/components/Footer.vue';
 
 </script>
 
@@ -9,5 +10,6 @@ import NavBar from '@/components/NavBar.vue';
         <main class="mx-auto flex h-full w-full max-w-7xl flex-1 flex-col gap-4 rounded-xl">
             <slot />
         </main>
+        <Footer/>
     </div>
 </template>
