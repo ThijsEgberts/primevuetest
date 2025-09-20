@@ -7,7 +7,7 @@ import Footer from '@/components/Footer.vue';
 <template>
     <div class="flex min-h-screen w-full flex-col">
         <NavBar/>
-        <main class="mx-auto flex h-full w-full max-w-7xl flex-1 flex-col gap-4 rounded-xl">
+        <main class="mx-auto my-10 flex h-full w-full max-w-7xl flex-1 flex-col gap-4 rounded-xl">
             <slot />
         </main>
         <Footer/>
