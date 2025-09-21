@@ -11,7 +11,7 @@ import Card from 'primevue/card';
 import { FilterMatchMode } from '@primevue/core/api';
 import { ref } from 'vue';
 import { type Book } from '@/types';
-import { create, edit, show } from '@/actions/App/Http/Controllers/BookController';
+import { create, edit, show, exportBooks } from '@/actions/App/Http/Controllers/BookController';
 
 
 defineProps<{ books: Array<Book> }>();
@@ -19,6 +19,10 @@ defineProps<{ books: Array<Book> }>();
 const filters = ref({
     'global': {value: null, matchMode: FilterMatchMode.CONTAINS},
 });
+
+const handleExport = () => {
+    window.location.href = exportBooks().url;
+}
 
 // const editBook = (data: object) => {
 //     router.get(`/books/${data.id}/edit`);
@@ -58,8 +62,9 @@ const filters = ref({
 <!--                            <h1 class="m-0 text-xl font-bold">Books</h1>-->
                             <div class="flex flex-wrap gap-4">
                                 <Button label="New" icon="pi pi-plus" @click="router.visit(create())"/>
-                                <Button label="Export" icon="pi pi-upload" severity="secondary"/>
-                                <Button label="Import" icon="pi pi-plus" severity="secondary" />
+                                <Button label="Export" icon="pi pi-upload" @click="handleExport" severity="secondary"/>
+                                <Button label="Import" icon="pi pi-plus" severity="secondary" disabled />
+<!--                                TODO make import functionality-->
                             </div>
                             <IconField>
                                 <InputIcon>

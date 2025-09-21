@@ -2,10 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\BooksExport;
 use App\Models\Book;
 use App\repositories\BookRepository;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
+use Carbon\Carbon;
+//use Maatwebsite\Excel\Excel;
+use Maatwebsite\Excel\Facades\Excel;
 
 class BookController extends Controller
 {
@@ -77,5 +82,12 @@ class BookController extends Controller
         $book->delete();
 
         return redirect()->route('books.index');
+    }
+
+    public function exportBooks(Excel $excel, BooksExport $booksExport)
+    {
+        $currentDate = Carbon::now()->toDateString();
+//        return $excel->download($booksExport, 'books-' . $currentDate . '.xlsx');
+        return Excel::download(new BooksExport($this->bookRepository), 'books-' . $currentDate . '.xlsx');
     }
 }
