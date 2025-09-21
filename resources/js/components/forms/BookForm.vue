@@ -73,10 +73,6 @@ defineExpose({
                 <span class="text-red-600 text-sm mt-1" v-if="form.errors.code">{{ form.errors.code }}</span>
             </div>
         </div>
-<!--        <div class="flex flex-row gap-4 mt-4">-->
-<!--            <Button label="save" type="submit"/>-->
-<!--            <Button label="cancel" severity="danger" />-->
-<!--        </div>-->
     </form>
 </template>
 
