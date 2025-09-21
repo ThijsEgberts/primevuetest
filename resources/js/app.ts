@@ -7,6 +7,7 @@ import { createApp, h } from 'vue';
 import PrimeVue from 'primevue/config';
 import Lara from '@primevue/themes/lara';
 import { definePreset } from '@primevue/themes';
+import ConfirmationService from 'primevue/confirmationservice';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
@@ -25,7 +26,7 @@ const themePreset = definePreset(Lara, {
             900: '{lime.900}',
             950: '{lime.950}',
         },
-        secondary: {
+        second: {
             50: '{orange.50}',
             100: '{orange.100}',
             200: '{orange.200}',
@@ -58,6 +59,12 @@ const themePreset = definePreset(Lara, {
                     color: '{primary.800}',
                     focusColor: '{primary.900}',
                 },
+                danger: {
+                    color: '{red.900}',
+                    contrastColor: '{red.400}',
+                    hoverColor: '{red.500}',
+                    activeColor: '{red.700}',
+                }
             },
         }
     },
@@ -67,7 +74,7 @@ createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     resolve: (name) => resolvePageComponent(`./pages/${name}.vue`, import.meta.glob<DefineComponent>('./pages/**/*.vue')),
     setup({ el, App, props, plugin }) {
-        createApp({ render: () => h(App, props) })
+        const app = createApp({ render: () => h(App, props) })
             .use(plugin)
             .use(PrimeVue, {
                 theme: {
@@ -81,7 +88,10 @@ createInertiaApp({
                     }
                 }
             })
-            .mount(el);
+            .use(ConfirmationService);
+
+        app.config.globalProperties.window = window
+        app.mount(el);
     },
     progress: {
         color: '#4B5563',

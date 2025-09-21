@@ -34,4 +34,15 @@ export interface User {
     updated_at: string;
 }
 
+export interface Book {
+    id: number;
+    title: string;
+    year: number;
+    code: string;
+    country: string;
+    type: string;
+    created_at: string;
+    updated_at: string;
+}
+
 export type BreadcrumbItemType = BreadcrumbItem;

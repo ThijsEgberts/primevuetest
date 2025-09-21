@@ -10,28 +10,30 @@ import InputText from 'primevue/inputtext';
 import Card from 'primevue/card';
 import { FilterMatchMode } from '@primevue/core/api';
 import { ref } from 'vue';
+import { type Book } from '@/types';
+import { create, edit, show } from '@/actions/App/Http/Controllers/BookController';
 
 
-defineProps<{ books: Array<object> }>();
+defineProps<{ books: Array<Book> }>();
 
 const filters = ref({
     'global': {value: null, matchMode: FilterMatchMode.CONTAINS},
 });
 
-const editBook = (data: object) => {
-    router.get(`/books/${data.id}/edit`);
-};
-
-const viewBook = (data: object) => {
-    router.get(`/books/${data.id}`);
-}
+// const editBook = (data: object) => {
+//     router.get(`/books/${data.id}/edit`);
+// };
+//
+// const viewBook = (data: object) => {
+//     router.get(`/books/${data.id}`);
+// }
 </script>
 
 <template>
     <Head title="Books"/>
     <AppLayout>
         <Card class="flex">
-            <template #title>Index books</template>
+            <template #title>Books</template>
             <template #content>
 
                 <DataTable
@@ -48,11 +50,17 @@ const viewBook = (data: object) => {
                     show-gridlines
                     table-style="min-width: 50rem"
                     :global-filter-fields="['title', 'type', 'code', 'year', 'country']"
+                    stateStorage="session"
+                    state-key="dt-book-index"
                 >
                     <template #header>
                         <div class="flex flex-wrap gap-2 items-center justify-between">
-                            <h1 class="m-0 text-xl font-bold">Books</h1>
-
+<!--                            <h1 class="m-0 text-xl font-bold">Books</h1>-->
+                            <div class="flex flex-wrap gap-4">
+                                <Button label="New" icon="pi pi-plus" @click="router.visit(create())"/>
+                                <Button label="Export" icon="pi pi-upload" severity="secondary"/>
+                                <Button label="Import" icon="pi pi-plus" severity="secondary" />
+                            </div>
                             <IconField>
                                 <InputIcon>
                                     <i class="pi pi-search" />
@@ -61,10 +69,12 @@ const viewBook = (data: object) => {
                             </IconField>
                         </div>
                     </template>
+
                     <template #empty> No books found. </template>
                     <template #loading> Loading books. Please wait. </template>
-                    <Column field="title" header="Title" sortable style="min-width: 30rem"></Column>
-                    <Column field="type" header="Type" sortable style="width: 10rem;"></Column>
+
+                    <Column field="title" header="Title" sortable style="min-width: 20rem"></Column>
+                    <Column field="type" header="Type" sortable style="width: 12rem;"></Column>
                     <Column field="code" header="Code" sortable style="width: 8rem;"></Column>
                     <Column field="year" header="Year" sortable style="width: 6rem"></Column>
                     <Column field="country" header="Country" sortable style="width: 10rem"></Column>
@@ -73,8 +83,8 @@ const viewBook = (data: object) => {
                     <Column style="width: 7rem">
                         <template #body="slotProps">
                             <div class="flex flex-row gap-2 items-center justify-sides">
-                                <Button icon="pi pi-pencil" outlined rounded size="small" class="" @click="editBook(slotProps.data)" />
-                                <Button icon="pi pi-eye" outlined rounded severity="info" size="small" @click="viewBook(slotProps.data)" />
+                                <Button icon="pi pi-pencil" outlined rounded size="small" class="" @click="router.visit(edit(slotProps.data.id))" />
+                                <Button icon="pi pi-eye" outlined rounded severity="info" size="small" @click="router.visit(show(slotProps.data.id))" />
                             </div>
                         </template>
                     </Column>

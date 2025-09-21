@@ -33,12 +33,28 @@ class BookController extends Controller
             'type' => ['required'],
         ]);
 
-        return Book::create($data);
+        Book::create($data);
+
+        return redirect()->route('books.index');
+    }
+
+    public function edit(Book $book)
+    {
+        return  Inertia::render('Books/Edit', [
+            'book' => $book
+        ]);
+    }
+
+    public function create()
+    {
+        return  Inertia::render('Books/Create');
     }
 
     public function show(Book $book)
     {
-        return $book;
+        return Inertia::render('Books/Show', [
+            'book' => $book
+    ]);
     }
 
     public function update(Request $request, Book $book)
@@ -53,13 +69,13 @@ class BookController extends Controller
 
         $book->update($data);
 
-        return $book;
+        return redirect()->route('books.index');
     }
 
     public function destroy(Book $book)
     {
         $book->delete();
 
-        return response()->json();
+        return redirect()->route('books.index');
     }
 }
