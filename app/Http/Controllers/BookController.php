@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Exports\BooksExport;
+use App\Imports\BooksImport;
 use App\Models\Book;
 use App\repositories\BookRepository;
 use Illuminate\Http\Request;
@@ -89,5 +90,10 @@ class BookController extends Controller
         $currentDate = Carbon::now()->toDateString();
 //        return $excel->download($booksExport, 'books-' . $currentDate . '.xlsx');
         return Excel::download(new BooksExport($this->bookRepository), 'books-' . $currentDate . '.xlsx');
+    }
+
+    public function importBooks(Request $request, Excel $excel, BooksImport $booksImport)
+    {
+
     }
 }
