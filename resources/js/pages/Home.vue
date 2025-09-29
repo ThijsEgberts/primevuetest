@@ -83,14 +83,14 @@ const images = ref([
                         </div>
                     </div>
                     <div class="col-span-2 col-start-4 row-span-3 row-start-3 pb-15">
-                        <div class="bg-surface-900/50 text-white p-5 flex flex-col">
+                        <div class="bg-surface-950/50 text-white p-5 flex flex-col">
                             <p class="text-3xl">
                                 The student climbing and mountaineering association of Eindhoven
                                 <br> <br>
                                 Join us!
                             </p>
                             <Button
-                                class="bg-white text-surface-950 mt-5 text-2xl px-1 py-1 tracking-widest"
+                                class="bg-white text-black mt-5 text-2xl px-1 py-1 tracking-widest border-0"
                                 @click="router.visit('/lidworden')"
                             >
                                 Become a member
