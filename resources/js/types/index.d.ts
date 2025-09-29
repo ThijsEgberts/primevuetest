@@ -45,4 +45,18 @@ export interface Book {
     updated_at: string;
 }
 
-export type BreadcrumbItemType = BreadcrumbItem;
+export interface MailList {
+    listId: string;
+    displayName: string;
+    listName: string;
+    memberCount: number;
+    description: string;
+    emailAddress: string;
+    members?: object[];
+}
+
+export interface TreeNode {
+    label: string;
+    children: TreeNode[];
+    level?: number;
+}
