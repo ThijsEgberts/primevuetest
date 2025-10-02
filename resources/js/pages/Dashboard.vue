@@ -5,6 +5,7 @@ import PlaceholderPattern from '../components/PlaceholderPattern.vue';
 import Button from 'primevue/button';
 import { index } from '@/actions/App/Http/Controllers/MailListController';
 import DragAndDropTree from '@/components/DragAndDropTree/DragAndDropTree.vue';
+import MenubarEditTree from '@/components/MenubarEditTree.vue';
 
 
 </script>
@@ -17,6 +18,10 @@ import DragAndDropTree from '@/components/DragAndDropTree/DragAndDropTree.vue';
             <div>
                 <Button label="Fetch all maillists" @click="router.visit(index())"/>
                 <DragAndDropTree />
+<!--                <MenubarEditTree />-->
+                <br />
+                <MenubarEditTree />
+
             </div>
             <div class="grid auto-rows-min gap-4 md:grid-cols-3">
                 <div class="relative aspect-video overflow-hidden rounded-xl border border-surface-950">

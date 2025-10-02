@@ -56,7 +56,16 @@ export interface MailList {
 }
 
 export interface TreeNode {
+    id: number | string;
+    expanded: boolean;
     label: string;
     children: TreeNode[];
+}
+
+export interface FlatTreeNode {
+    id: number | string;
+    expanded: boolean;
+    label: string;
+    // children: FlatTreeNode[];
     level?: number;
 }
