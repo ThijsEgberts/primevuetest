@@ -57,6 +57,26 @@ const items = ref([
         ]
     },
     {
+        label: 'test',
+        items: [
+            {
+                label: 'test2',
+                items: [
+                    {
+                        label: 'test3',
+                        items: [
+                            {
+                                label: 'test4',
+                                route: '/test',
+                                command: navItemVisit,
+                            }
+                        ]
+                    }
+                ]
+            },
+        ]
+    },
+    {
         label: 'Management',
         route: '/management',
         command: navItemVisit,
@@ -107,11 +127,18 @@ const toggleUserSettingsMenu = (event) => {
             </Link>
         </div>
     </template>
-    <template #item="{ item, props, hasSubmenu}">
+    <template #item="{ item, props, hasSubmenu, root}">
         <a class="flex items-center" v-bind="props.action" :class="[item.route && item.route == '/management' ? alignRightClass : '']">
             <span>{{ item.label == "USER_NAME" ? user.name : item.label }}</span>
-<!--            <i v-if="hasSubmenu" class="pi pi-fw pi-angle-down"/>-->
-            <span v-if="hasSubmenu" class="pi pi-fw pi-angle-down" />
+            <i
+                v-if="hasSubmenu"
+                class="pi text-xs text-surface-400"
+                :class="{'pi-angle-down': root, 'pi-angle-right': !root, 'ml-auto': !root}"
+            />
+<!--            <template v-if="hasSubmenu">-->
+<!--                <span v-if="root" class="pi pi-fw pi-angle-down" />-->
+<!--                <span v-else class="pi pi-angle-right ml-auto" />-->
+<!--            </template>-->
         </a>
     </template>
 <!--    <template #end>-->
