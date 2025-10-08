@@ -2,58 +2,59 @@
 import { ref, provide } from 'vue';
 import VueTreeDnd from 'vue-tree-dnd';
 import TreeNode from './DragAndDropTree/TreeNode.vue';
+import { Checkbox } from 'primevue';
 
 const tree = ref([
     {
+        id: 4,
+        label: 'Agenda',
+        expanded: true,
+        children: []
+    },
+    {
         id: 1,
-        label: '<UNK>',
+        label: 'For members',
         expanded: true,
         children: [
             {
                 id: 2,
-                label: '<UNK>',
+                label: 'Library',
                 expanded: true,
                 children: []
             },
             {
                 id: 3,
-                label: '<UNK>',
+                label: 'Members list',
                 expanded: true,
                 children: []
             }
         ]
     },
     {
-        id: 4,
-        label: '<UNK>',
-        expanded: true,
-        children: []
-    },
-    {
         id: 5,
-        label: '<UNK>',
+        label: 'About',
         expanded: true,
         children: [
             {
                 id: 6,
-                label: '<UNK>',
+                label: 'Courses',
                 expanded: true,
                 children: [
                     {
                         id: 7,
-                        label: '<UNK>',
+                        label: 'Alpine courses',
                         expanded: true,
                         children: []
                     },
                     {
                         id: 8,
-                        label: '<UNK>',
+                        label: 'Indoor courses',
                         expanded: true,
                         children: []
                     },
                     {
                         id: 9,
-                        label: '<UNK>',
+                        label: 'Outdoor courses',
                         expanded: true,
                         children: []
                     }
@@ -62,6 +63,8 @@ const tree = ref([
         ]
     }
 ]);
+
+const treeLocked = ref(false);
 
 const putElementInArray = (arr, element, toIndex) => {
     arr.splice(toIndex, 0, element);
@@ -113,15 +116,31 @@ const moveHandler = (event) => {
 
 const deleteNodeHandler = (id: number) => {
     console.log(id);
+    //TODO make confirmation modal for deletion
 };
 
+const labelEditHandler = (id: number, newLabel: string) => {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const [node, subTree] = findNode(tree.value, id);
+    node.label = newLabel;
+    console.log(tree.value);
+}
+
 provide('deleteNode', deleteNodeHandler);
+provide('labelEdit', labelEditHandler);
+// provide('changeLockState', (state: boolean) => { treeLocked.value = state; });
+provide('treeLocked', treeLocked);
 
 </script>
 
 <template>
+    <div class="flex items-center gap-2">
+        <label for="lockTreeCheckbox">Lock tree</label>
+        <Checkbox binary v-model="treeLocked" id="lockTreeCheckbox"/>
+    </div>
     <VueTreeDnd
         :component="TreeNode"
+        :locked="true"
         v-model="tree"
         @move="moveHandler"
     />
