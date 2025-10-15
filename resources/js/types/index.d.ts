@@ -55,6 +55,18 @@ export interface MailList {
     members?: object[];
 }
 
+export interface WebPage {
+    id: number;
+    title: string;
+    slug: string;
+    content: string;
+    editable: boolean;
+    deletable: boolean;
+    created_at: string;
+    updated_at: string;
+    deleted_at?: string;
+}
+
 export interface TreeNode {
     id: number | string;
     expanded: boolean;

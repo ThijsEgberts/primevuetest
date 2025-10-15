@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\MailListController;
+use App\Http\Controllers\WebPageController;
+use App\Http\Controllers\FrontEndController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -21,7 +23,13 @@ Route::middleware(['auth'])->group(function () {
     //mailman routes
     Route::delete('/mail-lists/{listId}/{memberId}', [MailListController::class, 'removeMember'])->name('mail-list.remove-member');
     Route::resource('mail-lists', MailListController::class);
+
+    //webpage admin routes
+    Route::get('/web-pages/export', [WebPageController::class, 'exportWebPages'])->name('web-pages.export');
+    Route::resource('web-pages', WebPageController::class);
 });
 
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';
+
+Route::get('/{slug}', [FrontEndController::class, 'showPage'])->name('showPage');

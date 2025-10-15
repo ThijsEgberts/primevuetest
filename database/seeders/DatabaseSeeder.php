@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Book;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\WebPage;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -22,5 +23,15 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Book::factory()->count(10)->create();
+
+        WebPage::factory()->create([
+            'title' => 'Courses',
+            'slug' => 'courses',
+            'content' => '<p>This is some course content!</p><p>And this is a second paragraph!</p><h1>And this is a heading</h1>',
+            'slug_is_editable' => true,
+            'deletable' => true,
+        ]);
+//        WebPage::factory()->count(10)->create();
+
     }
 }
