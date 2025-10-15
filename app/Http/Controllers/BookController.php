@@ -7,10 +7,8 @@ use App\Imports\BooksImport;
 use App\Models\Book;
 use App\repositories\BookRepository;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use Carbon\Carbon;
-//use Maatwebsite\Excel\Excel;
 use Maatwebsite\Excel\Facades\Excel;
 
 class BookController extends Controller
