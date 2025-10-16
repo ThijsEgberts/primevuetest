@@ -6,7 +6,10 @@ import Button from 'primevue/button';
 import { index } from '@/actions/App/Http/Controllers/MailListController';
 import DragAndDropTree from '@/components/DragAndDropTree/DragAndDropTree.vue';
 import MenubarEditTree from '@/components/MenubarEditTree.vue';
+import { ref } from 'vue';
+import Editor from 'primevue/editor'
 
+const editorModel = ref();
 
 </script>
 
@@ -15,6 +18,10 @@ import MenubarEditTree from '@/components/MenubarEditTree.vue';
 
     <AppLayout>
         <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
+            <div>
+                <Editor v-model="editorModel" editor-style="height: 320px" />
+                <Button label="print editor model" @click="console.log(editorModel)" />
+            </div>
             <div>
                 <Button label="Fetch all maillists" @click="router.visit(index())"/>
                 <DragAndDropTree />
