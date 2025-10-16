@@ -31,6 +31,13 @@ class DatabaseSeeder extends Seeder
             'slug_is_editable' => true,
             'deletable' => true,
         ]);
+        WebPage::factory()->create([
+            'title' => 'Instructors',
+            'slug' => 'instructors',
+            'content' => '<ol><li>1<ol><li>2<ol><li>3<ol><li>4<ol><li>5<ol><li>6<ol><li>7<ol><li>8<ol><li>9</li></ol></li></ol></li></ol></li></ol></li></ol></li></ol></li></ol></li></ol></li></ol>',
+            'slug_is_editable' => true,
+            'deletable' => true,
+        ]);
 //        WebPage::factory()->count(10)->create();
 
     }
