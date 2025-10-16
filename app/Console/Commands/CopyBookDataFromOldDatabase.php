@@ -28,6 +28,8 @@ class CopyBookDataFromOldDatabase extends Command
      */
     public function handle()
     {
+        $this->info('Copying book data from old database');
+
         $oldBooks = OldBook::all();
         foreach ($oldBooks as $oldBook) {
             Log::info($oldBook->title);
@@ -41,5 +43,7 @@ class CopyBookDataFromOldDatabase extends Command
             $newBook->updated_at = $oldBook->updated_at;
             $newBook->save();
         }
+
+        $this->info('Copied books');
     }
 }

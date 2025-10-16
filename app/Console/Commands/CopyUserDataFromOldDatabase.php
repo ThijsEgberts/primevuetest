@@ -28,6 +28,8 @@ class CopyUserDataFromOldDatabase extends Command
      */
     public function handle()
     {
+        $this->info('Copying user data from old database');
+
         $oldUsers = OldUser::all();
         foreach ($oldUsers as $oldUser) {
             Log::info($oldUser->getName());
@@ -41,5 +43,7 @@ class CopyUserDataFromOldDatabase extends Command
 
             $newUser->save();
         }
+
+        $this->info('Copied users');
     }
 }

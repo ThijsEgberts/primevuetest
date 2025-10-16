@@ -11,7 +11,7 @@ class CopyDataFromOldDB extends Command
      *
      * @var string
      */
-    protected $signature = 'app:copy-data-from-old-d-b';
+    protected $signature = 'app:copy-data-from-old-db';
 
     /**
      * The console command description.
@@ -25,6 +25,11 @@ class CopyDataFromOldDB extends Command
      */
     public function handle()
     {
-        //
+        $this->info('Copying data from old database');
+
+        $this->call('app:copy-book-data-from-old-database');
+        $this->call('app:copy-user-data-from-old-database');
+
+        $this->info('Done!');
     }
 }
