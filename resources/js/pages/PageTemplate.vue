@@ -15,31 +15,7 @@ defineProps<{ webPage: WebPage }>();
                 {{ webPage.title }}
             </template>
             <template #content>
-                <ol>
-                    <li>Hi
-                    <ol>
-                        <li>Koekoek</li>
-                        <li>Hi 2
-                        <ol>
-                            <li>Yo</li>
-                        </ol>
-                        </li>
-                    </ol>
-                    </li>
-                </ol>
-                <ul>
-                    <li>Hi
-                    <ul>
-                        <li>Koekoek</li>
-                        <li>Hi 2
-                        <ul>
-                            <li>Yo</li>
-                        </ul>
-                        </li>
-                    </ul>
-                    </li>
-                </ul>
-                <span v-html="webPage.content" />
+                <div v-html="webPage.content" />
             </template>
         </Card>
     </AppLayout>
@@ -50,6 +26,7 @@ defineProps<{ webPage: WebPage }>();
 
 /* apply the classes that are removed by default by tailwind */
 /*NOTE: don't forget the .page content parent class because elsewise it might mess with the styling of eg the navbar */
+/* :deep() so it also applies to the v-html content */
 .page-content :deep(h1) {
     @apply text-xl font-bold;
 }
@@ -65,6 +42,7 @@ defineProps<{ webPage: WebPage }>();
 .page-content :deep(ol) {
     @apply pl-4;
     /* List styling for 9 levels of nesting, a bit cursed but I don't think there's an automated way to do it. */
+    /* For future reference: & is the self selector in tailwind, so in this case [&_&] would be equivalent with ol ol {}*/
     @apply list-decimal;
     @apply [&_&]:list-[lower-alpha];
     @apply [&_&_&]:list-[lower-roman];
