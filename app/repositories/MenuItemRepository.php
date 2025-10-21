@@ -37,22 +37,16 @@ class MenuItemRepository implements RepositoryInterface
                 if ($item->web_page_id == null) {
                     $item->makeHidden(['web_page_id']);
                 }
-
             });
 
             return $sortedChildren;
         });
 
-//        Log::debug($sortedGroups->toPrettyJson());
-
         $tree = collect($sortedGroups[""]); //start constructing the tree
         $sortedGroups = $sortedGroups->except(""); //remove all base-level nodes from the tree
         foreach ($sortedGroups as $key => $group) {
-            //TODO make search function that works recursively
-//            $parent = $tree->firstOrFail(function ($value) use ($key) {
-//                return $value->id == $key;
-//            });
             $parent = $this->findTreeNode($tree, $key);
+
             //also look in unprocessed groups
             if ($parent == null) {
                 foreach ($sortedGroups as $subgroup) {
@@ -64,12 +58,19 @@ class MenuItemRepository implements RepositoryInterface
             $parent['children'] = $group;
             $sortedGroups = $sortedGroups->except($key);
         }
-        Log::debug($tree->toPrettyJson());
 
         return  $tree->toArray();
     }
 
-    private function findTreeNode(Collection $subTree, $key): MenuItem | null
+    /**
+     * Auxiliary function to recursively search a menu item tree.
+     *
+     * @param Collection $subTree the subtree to search
+     * @param string $key the id to look for
+     *
+     * @return MenuItem|null
+     */
+    private function findTreeNode(Collection $subTree, string $key): MenuItem | null
     {
         $result = $subTree->firstWhere('id', $key);
         if ($result) return $result;
