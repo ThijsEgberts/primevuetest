@@ -40,5 +40,6 @@ class DatabaseSeeder extends Seeder
         ]);
 //        WebPage::factory()->count(10)->create();
 
+        $this->call(MenuItemSeeder::class);
     }
 }

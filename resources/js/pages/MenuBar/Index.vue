@@ -1,70 +1,75 @@
 <script setup lang="ts">
 import { ref, provide } from 'vue';
 import VueTreeDnd from 'vue-tree-dnd';
-import TreeNode from './DragAndDropTree/TreeNode.vue';
+// import TreeNode from 'DragAndDropTree/TreeNode.vue';
+import TreeNode from '@/components/DragAndDropTree/TreeNode.vue';
 import { Checkbox, Card } from 'primevue';
 import { Head } from '@inertiajs/vue3';
 import AppLayout from '@/layouts/AppLayout.vue';
 
-const tree = ref([
-    {
-        id: 4,
-        label: 'Agenda',
-        expanded: true,
-        children: []
-    },
-    {
-        id: 1,
-        label: 'For members',
-        expanded: true,
-        children: [
-            {
-                id: 2,
-                label: 'Library',
-                expanded: true,
-                children: []
-            },
-            {
-                id: 3,
-                label: 'Members list',
-                expanded: true,
-                children: []
-            }
-        ]
-    },
-    {
-        id: 5,
-        label: 'About',
-        expanded: true,
-        children: [
-            {
-                id: 6,
-                label: 'Courses',
-                expanded: true,
-                children: [
-                    {
-                        id: 7,
-                        label: 'Alpine courses',
-                        expanded: true,
-                        children: []
-                    },
-                    {
-                        id: 8,
-                        label: 'Indoor courses',
-                        expanded: true,
-                        children: []
-                    },
-                    {
-                        id: 9,
-                        label: 'Outdoor courses',
-                        expanded: true,
-                        children: []
-                    }
-                ]
-            }
-        ]
-    }
-]);
+const props = defineProps<{ menuItems: array }>();
+
+const tree = ref(props.menuItems);
+console.log(tree.value);
+// const tree = ref([
+//     {
+//         id: 4,
+//         label: 'Agenda',
+//         expanded: true,
+//         children: []
+//     },
+//     {
+//         id: 1,
+//         label: 'For members',
+//         expanded: true,
+//         children: [
+//             {
+//                 id: 2,
+//                 label: 'Library',
+//                 expanded: true,
+//                 children: []
+//             },
+//             {
+//                 id: 3,
+//                 label: 'Members list',
+//                 expanded: true,
+//                 children: []
+//             }
+//         ]
+//     },
+//     {
+//         id: 5,
+//         label: 'About',
+//         expanded: true,
+//         children: [
+//             {
+//                 id: 6,
+//                 label: 'Courses',
+//                 expanded: true,
+//                 children: [
+//                     {
+//                         id: 7,
+//                         label: 'Alpine courses',
+//                         expanded: true,
+//                         children: []
+//                     },
+//                     {
+//                         id: 8,
+//                         label: 'Indoor courses',
+//                         expanded: true,
+//                         children: []
+//                     },
+//                     {
+//                         id: 9,
+//                         label: 'Outdoor courses',
+//                         expanded: true,
+//                         children: []
+//                     }
+//                 ]
+//             }
+//         ]
+//     }
+// ]);
 
 const treeLocked = ref(false);
 
