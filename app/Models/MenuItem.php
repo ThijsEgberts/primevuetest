@@ -20,8 +20,8 @@ class MenuItem extends Model
 
     //add this attribute to JSON serialization
     protected $appends = [
-        'children',
         'expanded',
+        'children',
     ];
 
     public function parent(): BelongsTo

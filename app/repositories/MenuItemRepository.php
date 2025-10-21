@@ -3,6 +3,7 @@
 namespace App\repositories;
 
 use App\Models\MenuItem;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
 class MenuItemRepository implements RepositoryInterface
@@ -48,15 +49,36 @@ class MenuItemRepository implements RepositoryInterface
         $sortedGroups = $sortedGroups->except(""); //remove all base-level nodes from the tree
         foreach ($sortedGroups as $key => $group) {
             //TODO make search function that works recursively
-            $parent = $tree->firstOrFail(function ($value) use ($key) {
-                return $value->id == $key;
-            });
+//            $parent = $tree->firstOrFail(function ($value) use ($key) {
+//                return $value->id == $key;
+//            });
+            $parent = $this->findTreeNode($tree, $key);
+            //also look in unprocessed groups
+            if ($parent == null) {
+                foreach ($sortedGroups as $subgroup) {
+                    $parent =  $this->findTreeNode($subgroup, $key);
+                    if ($parent) break;
+                }
+            }
 
             $parent['children'] = $group;
+            $sortedGroups = $sortedGroups->except($key);
         }
         Log::debug($tree->toPrettyJson());
 
         return  $tree->toArray();
+    }
+
+    private function findTreeNode(Collection $subTree, $key): MenuItem | null
+    {
+        $result = $subTree->firstWhere('id', $key);
+        if ($result) return $result;
+
+        foreach ($subTree as $item) {
+            $result = $this->findTreeNode(collect($item->children), $key);
+            if ($result) return $result;
+        }
+        return null; //couldn't be found in subtree
     }
 
     public function create(array $data)

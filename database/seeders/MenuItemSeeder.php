@@ -64,6 +64,24 @@ class MenuItemSeeder extends Seeder
             'left_neighbour_id' => 8,
             'web_page_id' => null,
         ]);
+        MenuItem::factory()->create([ //10
+            'label' => '2_2_1',
+            'parent_id' => 9,
+            'left_neighbour_id' => null,
+            'web_page_id' => null,
+        ]);
+        MenuItem::factory()->create([ //11
+            'label' => '2_2_2',
+            'parent_id' => 9,
+            'left_neighbour_id' => 10,
+            'web_page_id' => null,
+        ]);
+        MenuItem::factory()->create([ //12
+            'label' => '2_1_1',
+            'parent_id' => 8,
+            'left_neighbour_id' => null,
+            'web_page_id' => null,
+        ]);
 
     }
 }
