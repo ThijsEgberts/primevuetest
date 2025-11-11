@@ -4,8 +4,9 @@ namespace Database\Seeders;
 
 use App\Models\Book;
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -18,7 +19,10 @@ class DatabaseSeeder extends Seeder
 
         User::factory()->create([
             'name' => 'Test User',
-            'email' => 'test@example.com',
+            'email' => 'test@esac.nl',
+            'email_verified_at' => Carbon::now(),
+            'password' => Hash::make('not_secure')
+
         ]);
 
         Book::factory()->count(10)->create();
